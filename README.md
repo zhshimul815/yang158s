@@ -4,8 +4,6 @@ A free, open-source **link-in-bio + project portfolio** page. One static page, n
 
 This is [Yang Kai's](https://github.com/zhshimul815) own bio link: his projects, his open source tools, and his only two socials (GitHub & X) in one place.
 
-**Live:** [zhshimul815.github.io/yang158s](https://zhshimul815.github.io/yang158s/)
-
 ## Use it for yourself (free)
 
 1. **Fork** this repo (or click *Use this template*).
