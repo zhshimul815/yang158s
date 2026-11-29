@@ -45,20 +45,7 @@
   .page{position:relative;z-index:1;width:100%;max-width:430px}
 
   /* ---------- header ---------- */
-  .brand-pill{
-    display:flex;align-items:center;gap:8px;justify-content:center;
-    margin:6px auto 22px;width:fit-content;
-    background:rgba(255,255,255,.75);backdrop-filter:blur(6px);
-    border:1px solid rgba(255,75,31,.18);border-radius:999px;padding:7px 16px 7px 12px;
-    font-weight:700;font-size:15px;box-shadow:0 6px 18px -10px rgba(25,20,16,.25);
-  }
-  .brand-pill .dot-logo{
-    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;
-    background:linear-gradient(135deg,var(--brand),var(--brand-2));
-  }
-  .brand-pill em{font-style:normal;color:var(--brand)}
-
-  .avatar-wrap{display:flex;justify-content:center;margin-top:2px}
+  .avatar-wrap{display:flex;justify-content:center;margin-top:10px}
   .avatar-ring{
     position:relative;width:118px;height:118px;border-radius:50%;padding:4px;
     background:conic-gradient(from 120deg,var(--brand),var(--brand-2),#ffc46b,var(--brand));
@@ -74,8 +61,6 @@
 
   h1.name{text-align:center;font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:18px}
   .tagline{text-align:center;color:var(--muted);font-size:15px;line-height:1.55;margin:8px auto 0;max-width:330px}
-  .location{text-align:center;color:#a89c8d;font-size:13px;margin-top:8px}
-
   /* ---------- socials ---------- */
   .socials{display:flex;justify-content:center;gap:14px;margin:20px 0 6px}
   .social{
@@ -156,22 +141,14 @@
   <div class="blob a"></div><div class="blob b"></div>
 
   <main class="page">
-    <div class="brand-pill reveal" style="--i:0">
-      <span class="dot-logo" aria-hidden="true">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-      </span>
-      <span>infy<em>Link</em></span>
-    </div>
-
-    <div class="avatar-wrap reveal" style="--i:1">
+    <div class="avatar-wrap reveal" style="--i:0">
       <div class="avatar-ring"><img id="avatar" src="assets/avatar.jpg" alt="Yang Kai" /></div>
     </div>
 
-    <h1 class="name reveal" style="--i:2" id="name">Yang Kai</h1>
-    <p class="tagline reveal" style="--i:3" id="tagline"></p>
-    <p class="location reveal" style="--i:4" id="location"></p>
+    <h1 class="name reveal" style="--i:1" id="name">Yang Kai</h1>
+    <p class="tagline reveal" style="--i:2" id="tagline"></p>
 
-    <nav class="socials reveal" style="--i:5" id="socials" aria-label="Social links"></nav>
+    <nav class="socials reveal" style="--i:3" id="socials" aria-label="Social links"></nav>
 
     <div id="sections"></div>
 
@@ -202,7 +179,6 @@
 
   document.getElementById('name').textContent = CONFIG.name;
   document.getElementById('tagline').textContent = CONFIG.tagline;
-  document.getElementById('location').textContent = CONFIG.location ? '📍 ' + CONFIG.location : '';
   document.getElementById('avatar').src = CONFIG.avatar;
   document.title = CONFIG.name + ' — Links & Projects';
 
@@ -216,7 +192,7 @@
   });
 
   const wrap = document.getElementById('sections');
-  let i = 6;
+  let i = 4;
   CONFIG.sections.forEach(section => {
     const h = document.createElement('h2');
     h.className = 'section-title reveal'; h.style.setProperty('--i', i++);

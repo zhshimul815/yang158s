@@ -4,13 +4,13 @@ A free, open-source **link-in-bio + project portfolio** page. One static page, n
 
 This is [Yang Kai's](https://github.com/zhshimul815) own bio link: his projects, his open source tools, and his only two socials (GitHub & X) in one place.
 
-![Design: profile photo, name, two social icons, big orange link buttons — based on a clean mobile-first layout](assets/avatar.jpg)
+**Live:** [zhshimul815.github.io/yang158s](https://zhshimul815.github.io/yang158s/)
 
 ## Use it for yourself (free)
 
 1. **Fork** this repo (or click *Use this template*).
 2. Edit **`config.js`** — that's the only file you need to touch:
-   - your name, tagline, location
+   - your name and tagline
    - your socials (round icon buttons)
    - your link sections and buttons (projects, open source, anything)
    - the footer link

@@ -8,7 +8,6 @@ const CONFIG = {
   name: "Yang Kai",
   tagline: "Solopreneur & indie builder. I build free, self-hosted open source tools — and run the projects below.",
   avatar: "assets/avatar.jpg",
-  location: "Dhaka, Bangladesh",
 
   /* Only the socials shown as round icon buttons under your name. */
   socials: [
@@ -79,6 +78,6 @@ const CONFIG = {
   footer: {
     text: "This page is open source —",
     linkText: "get it free on GitHub",
-    url: "https://github.com/zhshimul815/infylink",
+    url: "https://github.com/zhshimul815/yang158s",
   },
 };
