@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yang Kai — Links & Projects</title>
+<meta name="description" content="Yang Kai — solopreneur & indie builder. My projects, open source tools, GitHub and X, all in one place." />
+<meta property="og:title" content="Yang Kai — Links & Projects" />
+<meta property="og:description" content="My projects and free, self-hosted open source tools, all in one place." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/avatar.jpg" />
+<link rel="icon" href="assets/avatar.jpg" />
+<style>
+  :root{
+    --brand:#ff4b1f;
+    --brand-2:#ff7a3d;
+    --ink:#191410;
+    --muted:#7a7268;
+    --card:#ffffff;
+    --ring:rgba(255,75,31,.16);
+    --shadow:0 20px 50px -18px rgba(25,20,16,.22);
+    --btn-shadow:0 10px 24px -10px rgba(255,75,31,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;justify-content:center;
+    background:
+      radial-gradient(60rem 30rem at 15% -10%, #ffe9dc 0%, transparent 55%),
+      radial-gradient(50rem 26rem at 90% 0%, #fff3e2 0%, transparent 50%),
+      linear-gradient(180deg,#fffaf6 0%,#fdf3ec 55%,#fdeee4 100%);
+    padding:28px 16px 40px;
+    overflow-x:hidden;
+  }
+
+  /* soft drifting blobs behind the card */
+  .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;z-index:0}
+  .blob.a{width:340px;height:340px;background:#ffd9c4;top:-110px;left:-90px;animation:drift 16s ease-in-out infinite alternate}
+  .blob.b{width:280px;height:280px;background:#ffe3b3;bottom:-100px;right:-70px;animation:drift 20s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(36px,26px) scale(1.08)}}
+
+  .page{position:relative;z-index:1;width:100%;max-width:430px}
+
+  /* ---------- header ---------- */
+  .brand-pill{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    margin:6px auto 22px;width:fit-content;
+    background:rgba(255,255,255,.75);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,75,31,.18);border-radius:999px;padding:7px 16px 7px 12px;
+    font-weight:700;font-size:15px;box-shadow:0 6px 18px -10px rgba(25,20,16,.25);
+  }
+  .brand-pill .dot-logo{
+    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  }
+  .brand-pill em{font-style:normal;color:var(--brand)}
+
+  .avatar-wrap{display:flex;justify-content:center;margin-top:2px}
+  .avatar-ring{
+    position:relative;width:118px;height:118px;border-radius:50%;padding:4px;
+    background:conic-gradient(from 120deg,var(--brand),var(--brand-2),#ffc46b,var(--brand));
+    animation:ringspin 9s linear infinite;
+    box-shadow:0 14px 30px -12px rgba(255,75,31,.5);
+  }
+  @keyframes ringspin{to{transform:rotate(360deg)}}
+  .avatar-ring img{
+    width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;
+    border:3px solid #fff;animation:ringspin-rev 9s linear infinite;
+  }
+  @keyframes ringspin-rev{to{transform:rotate(-360deg)}}
+
+  h1.name{text-align:center;font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+  .tagline{text-align:center;color:var(--muted);font-size:15px;line-height:1.55;margin:8px auto 0;max-width:330px}
+  .location{text-align:center;color:#a89c8d;font-size:13px;margin-top:8px}
+
+  /* ---------- socials ---------- */
+  .socials{display:flex;justify-content:center;gap:14px;margin:20px 0 6px}
+  .social{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card);color:var(--ink);text-decoration:none;
+    box-shadow:0 8px 20px -8px rgba(25,20,16,.28);border:1px solid rgba(25,20,16,.05);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,color .25s,background .25s;
+  }
+  .social:hover{transform:translateY(-4px) scale(1.06);background:var(--brand);color:#fff;box-shadow:var(--btn-shadow)}
+  .social:active{transform:scale(.94)}
+  .social svg{width:21px;height:21px;fill:currentColor}
+
+  /* ---------- link sections & buttons ---------- */
+  .section-title{
+    text-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:#b3a696;margin:26px 0 12px;
+  }
+  .links{display:flex;flex-direction:column;gap:13px}
+  .btn{
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;gap:13px;
+    background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 130%);
+    color:#fff;text-decoration:none;border-radius:16px;padding:15px 16px;
+    box-shadow:var(--btn-shadow);
+    transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s,filter .25s;
+    will-change:transform;
+  }
+  .btn::after{ /* shine sweep on hover */
+    content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);transition:left .6s ease;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 16px 32px -12px rgba(255,75,31,.65);filter:brightness(1.03)}
+  .btn:hover::after{left:120%}
+  .btn:active{transform:scale(.98)}
+  .btn .icon{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(255,255,255,.18);
+  }
+  .btn .icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .btn .txt{flex:1;min-width:0}
+  .btn .label{display:block;font-weight:700;font-size:16px;line-height:1.25}
+  .btn .desc{display:block;font-size:12.5px;opacity:.85;line-height:1.35;margin-top:1px}
+  .btn .chev{flex:0 0 auto;opacity:.9;transition:transform .25s}
+  .btn:hover .chev{transform:translateX(3px)}
+  .btn .chev svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+  .btn.disabled{
+    background:#efe9e3;color:#8d8378;box-shadow:none;cursor:default;
+  }
+  .btn.disabled:hover{transform:none;filter:none}
+  .btn.disabled::after{display:none}
+  .btn.disabled .icon{background:rgba(25,20,16,.06)}
+  .btn.disabled .icon svg{stroke:#8d8378}
+  .badge{
+    flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.04em;
+    background:rgba(25,20,16,.08);color:#8d8378;border-radius:999px;padding:5px 10px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{text-align:center;margin-top:30px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--brand);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--ring)}
+  footer a:hover{border-bottom-style:solid}
+  footer .heart{color:var(--brand);display:inline-block;animation:beat 1.6s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}}
+
+  /* ---------- entrance animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.22,.9,.3,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+  <div class="blob a"></div><div class="blob b"></div>
+
+  <main class="page">
+    <div class="brand-pill reveal" style="--i:0">
+      <span class="dot-logo" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      </span>
+      <span>infy<em>Link</em></span>
+    </div>
+
+    <div class="avatar-wrap reveal" style="--i:1">
+      <div class="avatar-ring"><img id="avatar" src="assets/avatar.jpg" alt="Yang Kai" /></div>
+    </div>
+
+    <h1 class="name reveal" style="--i:2" id="name">Yang Kai</h1>
+    <p class="tagline reveal" style="--i:3" id="tagline"></p>
+    <p class="location reveal" style="--i:4" id="location"></p>
+
+    <nav class="socials reveal" style="--i:5" id="socials" aria-label="Social links"></nav>
+
+    <div id="sections"></div>
+
+    <footer class="reveal" style="--i:20">
+      <span id="footer-text"></span>
+      <a id="footer-link" href="#" target="_blank" rel="noopener"></a>
+      <div style="margin-top:6px">Made with <span class="heart">♥</span> by Yang Kai</div>
+    </footer>
+  </main>
+
+  <noscript><p style="text-align:center;margin-top:20px">Enable JavaScript to see the links, or visit github.com/zhshimul815</p></noscript>
+
+<script src="config.js"></script>
+<script>
+  const ICONS = {
+    github: '<svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    grad: '<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>',
+    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  };
+  const strokeIcon = (name) => '<svg viewBox="0 0 24 24">' + (ICONS[name] || ICONS.globe) + '</svg>';
+  const CHEV = '<span class="chev"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>';
+
+  document.getElementById('name').textContent = CONFIG.name;
+  document.getElementById('tagline').textContent = CONFIG.tagline;
+  document.getElementById('location').textContent = CONFIG.location ? '📍 ' + CONFIG.location : '';
+  document.getElementById('avatar').src = CONFIG.avatar;
+  document.title = CONFIG.name + ' — Links & Projects';
+
+  const socials = document.getElementById('socials');
+  CONFIG.socials.forEach(s => {
+    const a = document.createElement('a');
+    a.className = 'social'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', s.label); a.title = s.label;
+    a.innerHTML = ICONS[s.icon] || '';
+    socials.appendChild(a);
+  });
+
+  const wrap = document.getElementById('sections');
+  let i = 6;
+  CONFIG.sections.forEach(section => {
+    const h = document.createElement('h2');
+    h.className = 'section-title reveal'; h.style.setProperty('--i', i++);
+    h.textContent = section.title;
+    wrap.appendChild(h);
+
+    const list = document.createElement('div');
+    list.className = 'links';
+    section.links.forEach(link => {
+      const inner =
+        '<span class="icon">' + strokeIcon(link.icon) + '</span>' +
+        '<span class="txt"><span class="label">' + link.label + '</span>' +
+        (link.description ? '<span class="desc">' + link.description + '</span>' : '') + '</span>' +
+        (link.url ? CHEV : '<span class="badge">' + (link.badge || 'Soon') + '</span>');
+      let el;
+      if (link.url) {
+        el = document.createElement('a');
+        el.href = link.url; el.target = '_blank'; el.rel = 'noopener';
+      } else {
+        el = document.createElement('div');
+        el.classList.add('disabled');
+      }
+      el.className += ' btn reveal';
+      el.style.setProperty('--i', i++);
+      el.innerHTML = inner;
+      list.appendChild(el);
+    });
+    wrap.appendChild(list);
+  });
+
+  document.getElementById('footer-text').textContent = CONFIG.footer.text + ' ';
+  const fl = document.getElementById('footer-link');
+  fl.textContent = CONFIG.footer.linkText; fl.href = CONFIG.footer.url;
+</script>
+</body>
+</html>
