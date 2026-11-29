@@ -78,6 +78,6 @@ const CONFIG = {
   footer: {
     text: "This page is open source —",
     linkText: "get it free on GitHub",
-    url: "https://github.com/zhshimul815/yang158s",
+    url: "https://github.com/zhshimul815/infylink",
   },
 };
